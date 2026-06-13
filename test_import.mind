@@ -1,0 +1,35 @@
+// ============================================
+// Test: Import Functionality
+// ============================================
+
+print: "=== Import Test ===" + endl
+
+// Import the math utilities
+import "math_utils.mind"
+
+print: endl + "--- Testing imported functions ---" + endl
+
+// Test imported functions
+vrb sq = square()
+print: "Square of 5: " + sq + endl
+
+vrb cb = cube()
+print: "Cube of 3: " + cb + endl
+
+// Test imported variables
+print: "PI: " + PI + endl
+print: "E: " + E + endl
+
+// Import another module
+import "helper"
+
+print: endl + "--- Testing helper functions ---" + endl
+
+vrb area = circleArea()
+print: "Area of circle (r=7): " + area + endl
+
+// Test that imported variables are accessible in main scope
+vrb sum = PI + E
+print: "PI + E = " + sum + endl
+
+print: endl + "=== Import Test Complete ===" + endl

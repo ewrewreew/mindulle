@@ -1,0 +1,119 @@
+// ============================================
+// Mindulle Language Demo - Number Guessing Game
+// ============================================
+
+// Print welcome message
+print: "Welcome to the Number Guessing Game!" + endl
+print: "--------------------------------" + endl
+
+// Define variables
+vrb secret = 42
+vrb maxAttempts = 5
+vrb attempts = 0
+
+// Print game instructions
+print: "You have " + maxAttempts + " attempts" + endl
+print: "The secret number is: " + secret + endl
+print: "--------------------------------" + endl
+
+// Simulate several guesses
+vrb guess = 50
+
+// Use while loop for game logic
+while (attempts < maxAttempts) then: {
+    print: "Attempt " + (attempts + 1) + ": " + guess + endl
+    
+    // Check guess result
+    if (guess == secret) then: {
+        print: "Congratulations! You guessed it in " + (attempts + 1) + " attempts!" + endl
+        attempts = maxAttempts  // End loop early
+    } else: {
+        if (guess > secret) then: {
+            print: "Too high!" + endl
+            guess = guess - 5
+        } else: {
+            print: "Too low!" + endl
+            guess = guess + 3
+        }
+        attempts = attempts + 1
+    }
+    print: "--------------------------------" + endl
+}
+
+// Check if guessed after loop ends
+if (attempts >= maxAttempts) then: {
+    print: "Game Over! The correct answer is: " + secret + endl
+} else: {
+    print: "Game Over!" + endl
+}
+
+// ============================================
+// Array Usage Example
+// ============================================
+print: endl + "========== Array Example ==========" + endl
+
+// Create array
+vrb fruits = ["apple", "banana", "orange"]
+
+// Print array length
+len(fruits, length)
+print: "Array has " + length + " elements" + endl
+
+// Iterate through array
+for i = 0 to (length - 1) then: {
+    print: "Fruit " + (i + 1) + ": " + fruits[i] + endl
+}
+
+// Add elements to array
+push(fruits, "grape")
+push(fruits, "watermelon")
+
+print: "After adding: " + fruits + endl
+
+// Pop the last element
+pop(fruits, lastItem)
+print: "Popped element: " + lastItem + endl
+
+// ============================================
+// Function Definition Example
+// ============================================
+print: endl + "========== Function Example ==========" + endl
+
+// Define a factorial function
+func factorial() then: {
+    vrb n = 5
+    vrb res = 1
+    vrb i = 1
+    while (i <= n) then: {
+        res = res * i
+        i = i + 1
+    }
+    return res
+}
+
+// Call the function
+vrb fact = factorial()
+print: "5 factorial is: " + fact + endl
+
+// ============================================
+// Logical Operators Example
+// ============================================
+print: endl + "========== Logical Operators ==========" + endl
+
+vrb age = 25
+vrb hasID = true
+
+if (age >= 18 and hasID == true) then: {
+    print: "Adult with ID, access granted." + endl
+} else: {
+    print: "Access denied." + endl
+}
+
+// Use loop to repeat
+print: endl + "========== Loop Example ==========" + endl
+
+loop(3) then: {
+    print: "Loop running..." + endl
+}
+
+print: endl + "Program finished!" + endl

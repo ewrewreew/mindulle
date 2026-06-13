@@ -1,0 +1,118 @@
+// ============================================
+// Mindulle 语言示例 - 猜数字游戏
+// ============================================
+
+// 定义常量宏
+def greeting() "欢迎来到猜数字游戏!"
+
+// 打印欢迎信息
+print: greeting + endl
+
+// 生成一个随机数（这里简化为固定值）
+vrb secret = 42
+vrb maxAttempts = 5
+vrb attempts = 0
+
+print: "你总共有 " + maxAttempts + " 次机会" + endl
+print: "--------------------------------" + endl
+
+// 使用 while 循环进行游戏
+while (attempts < maxAttempts) then: {
+    print: "第 " + (attempts + 1) + " 次猜测，请输入数字: "
+    scan(guess)
+    attempts = attempts + 1
+
+    // 判断猜测结果
+    if (guess == secret) then: {
+        print: "恭喜你！答案正确！你用了 " + attempts + " 次猜中！" + endl
+    } else: {
+        if (guess > secret) then: {
+            print: "太大了！再试一次。" + endl
+        } else: {
+            print: "太小了！再试一次。" + endl
+        }
+    }
+}
+
+// 循环结束后判断是否猜中
+if (attempts == maxAttempts) then: {
+    print: "很遗憾，机会用完了。正确答案是: " + secret + endl
+} else: {
+    print: "游戏结束！" + endl
+}
+
+// ============================================
+// 数组使用示例
+// ============================================
+print: endl + "========== 数组示例 ==========" + endl
+
+// 创建数组
+vrb fruits = ["苹果", "香蕉", "橘子"]
+
+// 打印数组长度
+len(fruits, length)
+print: "数组中有 " + length + " 个元素" + endl
+
+// 遍历数组
+for i = 0 to (length - 1) then: {
+    print: "水果 " + (i + 1) + ": " + fruits[i] + endl
+}
+
+// 向数组添加元素
+push(fruits, "葡萄")
+push(fruits, "西瓜")
+
+print: "添加元素后: " + fruits + endl
+
+// pop 弹出最后一个元素
+pop(fruits, lastItem)
+print: "弹出的元素: " + lastItem + endl
+
+// ============================================
+// 函数定义示例
+// ============================================
+print: endl + "========== 函数示例 ==========" + endl
+
+// 定义一个计算阶乘的函数
+func factorial(n) then: {
+    vrb result = 1
+    if (n <= 1) then: {
+        return 1
+    } else: {
+        vrb i = 1
+        vrb res = 1
+        while (i <= n) then: {
+            res = res * i
+            i = i + 1
+        }
+        return res
+    }
+}
+
+// 调用函数
+vrb num = 5
+vrb fact = factorial(num)
+print: num + " 的阶乘是: " + fact + endl
+
+// ============================================
+// 逻辑运算示例
+// ============================================
+print: endl + "========== 逻辑运算 ==========" + endl
+
+vrb age = 25
+vrb hasID = true
+
+if (age >= 18 and hasID == true) then: {
+    print: "成年人且持有证件，可以进入。" + endl
+} else: {
+    print: "不符合进入条件。" + endl
+}
+
+// 使用 loop 循环打印
+print: endl + "========== loop 循环 ==========" + endl
+
+loop(3) then: {
+    print: "循环执行中..." + endl
+}
+
+print: "程序结束！" + endl

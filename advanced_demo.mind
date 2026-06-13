@@ -1,0 +1,193 @@
+// ============================================
+// Mindulle Advanced Demo - Comprehensive Examples
+// ============================================
+
+print: "=== Mindulle Language Advanced Demo ===" + endl
+print: endl
+
+// ============================================
+// Part 1: Function - Calculate Average
+// ============================================
+print: "--- Part 1: Statistics ---" + endl
+
+vrb sum = 0
+vrb count = 5
+vrb i = 1
+
+// Sum first 5 multiples of 10: 10+20+30+40+50 = 150
+while (i <= count) then: {
+    sum = sum + i * 10
+    i = i + 1
+}
+vrb avg = sum / count
+print: "Sum: " + sum + endl
+print: "Average: " + avg + endl
+
+// ============================================
+// Part 2: Function - Find Maximum
+// ============================================
+func findMax() then: {
+    vrb a = 25
+    vrb b = 42
+    vrb c = 18
+    vrb maxVal = a
+    
+    if (b > a) then: {
+        maxVal = b
+    }
+    if (c > maxVal) then: {
+        maxVal = c
+    }
+    return maxVal
+}
+
+vrb maximum = findMax()
+print: "Maximum of (25, 42, 18): " + maximum + endl
+
+// ============================================
+// Part 3: Function - Fibonacci
+// ============================================
+func fibonacci() then: {
+    vrb n = 10
+    vrb a = 0
+    vrb b = 1
+    vrb temp = 0
+    vrb i = 2
+    while (i < n) then: {
+        temp = a + b
+        a = b
+        b = temp
+        i = i + 1
+    }
+    return b
+}
+
+vrb fib = fibonacci()
+print: "10th Fibonacci number: " + fib + endl
+
+// ============================================
+// Part 4: Array Operations
+// ============================================
+print: endl + "--- Part 2: Array Operations ---" + endl
+
+vrb scores = [85, 92, 78, 95, 88]
+len(scores, scoreCount)
+print: "Total scores: " + scoreCount + endl
+
+// Calculate sum
+vrb total = 0
+vrb j = 0
+while (j < scoreCount) then: {
+    total = total + scores[j]
+    j = j + 1
+}
+print: "Sum of scores: " + total + endl
+
+// Add and remove elements
+push(scores, 76)
+push(scores, 91)
+print: "After adding: " + scores + endl
+
+pop(scores, lastScore)
+print: "Removed: " + lastScore + endl
+print: "Current scores: " + scores + endl
+
+// ============================================
+// Part 5: Multiplication Table
+// ============================================
+print: endl + "--- Part 3: Multiplication Table ---" + endl
+
+vrb row = 1
+while (row <= 5) then: {
+    vrb col = 1
+    vrb line = ""
+    while (col <= 5) then: {
+        vrb product = row * col
+        line = line + product + " "
+        col = col + 1
+    }
+    print: line + endl
+    row = row + 1
+}
+
+// ============================================
+// Part 6: Prime Number Sieve (working version)
+// ============================================
+print: endl + "--- Part 4: Prime Numbers (2-30) ---" + endl
+
+vrb num = 2
+while (num <= 30) then: {
+    vrb divisor = 2
+    vrb found = 0  // 0 means not found (prime)
+    while (divisor * divisor <= num) then: {
+        vrb remainder = num % divisor
+        if (remainder == 0) then: {
+            found = 1  // 1 means found divisor (not prime)
+            divisor = num + 1  // Force exit inner loop
+        }
+        divisor = divisor + 1
+    }
+    if (found == 0) then: {
+        print: num + " is prime" + endl
+    }
+    num = num + 1
+}
+
+// ============================================
+// Part 7: Countdown with downto
+// ============================================
+print: endl + "--- Part 5: Countdown ---" + endl
+
+for k = 5 downto 1 then: {
+    print: k + "..." + endl
+}
+print: "Blast off!" + endl
+
+// ============================================
+// Part 8: Complex Conditions
+// ============================================
+print: endl + "--- Part 6: Complex Conditions ---" + endl
+
+vrb temperature = 25
+vrb isSunny = 1  // Use number as flag
+
+if (temperature >= 20 and isSunny == 1) then: {
+    print: "Perfect weather for outdoor activities!" + endl
+} else: {
+    print: "Stay indoors today." + endl
+}
+
+// ============================================
+// Part 9: Nested Loop Pattern
+// ============================================
+print: endl + "--- Part 7: Triangle Pattern ---" + endl
+
+vrb lines = 5
+vrb r = 1
+while (r <= lines) then: {
+    vrb stars = ""
+    vrb s = 1
+    while (s <= r) then: {
+        stars = stars + "* "
+        s = s + 1
+    }
+    print: stars + endl
+    r = r + 1
+}
+
+// ============================================
+// Part 10: Simple Calculator
+// ============================================
+print: endl + "--- Part 8: Calculator Demo ---" + endl
+
+vrb a = 100
+vrb b = 7
+
+print: "a = " + a + ", b = " + b + endl
+print: "a + b = " + (a + b) + endl
+print: "a - b = " + (a - b) + endl
+print: "a * b = " + (a * b) + endl
+print: "a / b = " + (a / b) + endl
+print: "a % b = " + (a % b) + endl
+
+print: endl + "=== Demo Complete ===" + endl

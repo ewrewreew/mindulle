@@ -1,0 +1,92 @@
+// ============================================
+// Test: Boolean Comparison Fix
+// ============================================
+
+print: "=== Boolean Comparison Test ===" + endl
+
+// Test 1: Basic bool comparison
+vrb isTrue = true
+vrb isFalse = false
+
+print: "--- Test 1: bool == true ---" + endl
+if (isTrue == true) then: {
+    print: "PASS: true == true" + endl
+} else: {
+    print: "FAIL: true == true" + endl
+}
+
+if (isFalse == true) then: {
+    print: "FAIL: false == true" + endl
+} else: {
+    print: "PASS: false != true" + endl
+}
+
+// Test 2: Number vs bool comparison
+print: endl + "--- Test 2: number vs bool ---" + endl
+vrb num1 = 1
+vrb num0 = 0
+
+if (num1 == true) then: {
+    print: "PASS: 1 == true" + endl
+} else: {
+    print: "FAIL: 1 == true" + endl
+}
+
+if (num0 == false) then: {
+    print: "PASS: 0 == false" + endl
+} else: {
+    print: "FAIL: 0 == false" + endl
+}
+
+// Test 3: Prime number check
+print: endl + "--- Test 3: Prime numbers (2-20) ---" + endl
+
+vrb n = 2
+while (n <= 20) then: {
+    vrb divisor = 2
+    vrb found = 0
+    while (divisor * divisor <= n) then: {
+        vrb remainder = n % divisor
+        if (remainder == 0) then: {
+            found = 1
+            divisor = n + 1
+        }
+        divisor = divisor + 1
+    }
+    if (found == 0) then: {
+        print: n + " is prime" + endl
+    }
+    n = n + 1
+}
+
+// Test 4: Break in while loop
+print: endl + "--- Test 4: While loop with condition ---" + endl
+vrb counter = 0
+vrb limit = 5
+while (counter < 10) then: {
+    if (counter >= limit) then: {
+        print: "Reached limit at " + counter + endl
+    } else: {
+        print: "Count: " + counter + endl
+    }
+    counter = counter + 1
+}
+
+// Test 5: and/or with comparisons
+print: endl + "--- Test 5: Logical operators ---" + endl
+vrb age = 25
+vrb hasID = true
+
+if (age >= 18 and hasID == true) then: {
+    print: "PASS: Adult with ID" + endl
+} else: {
+    print: "FAIL: Should be adult with ID" + endl
+}
+
+if (age >= 30 or hasID == true) then: {
+    print: "PASS: At least one condition met" + endl
+} else: {
+    print: "FAIL: Should pass" + endl
+}
+
+print: endl + "=== All Tests Complete ===" + endl

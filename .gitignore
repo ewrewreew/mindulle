@@ -1,0 +1,14 @@
+# Build output
+*.exe
+*.o
+*.obj
+
+# IDE files
+.vscode/
+*.suo
+*.sln
+*.vcxproj
+
+# OS files
+.DS_Store
+Thumbs.db

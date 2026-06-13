@@ -1,0 +1,19 @@
+// math_utils.mind - Math utility library
+
+// Helper function: calculate square
+func square() then: {
+    vrb n = 5
+    return n * n
+}
+
+// Helper function: calculate cube
+func cube() then: {
+    vrb n = 3
+    return n * n * n
+}
+
+// Constants
+vrb PI = 3.14159
+vrb E = 2.71828
+
+print: "Math utils library loaded!" + endl

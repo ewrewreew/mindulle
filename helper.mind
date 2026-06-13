@@ -1,0 +1,10 @@
+// helper.mind - Helper functions
+
+// Calculate area of circle
+func circleArea() then: {
+    vrb r = 7
+    vrb result = r * r * 3.14159
+    return result
+}
+
+print: "Helper module loaded!" + endl
